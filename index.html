@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ISRO Fitter Technician-B Prep</title>
+  <meta name="description" content="Fitter ITI Technician-B exam practice app">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🚀 ISRO Fitter Prep</div>
+  <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+</header>
+
+<main class="container">
+  <section id="home" class="view active">
+    <div class="hero">
+      <div>
+        <span class="pill">ITI Fitter • Technician-B</span>
+        <h1>Prepare smarter for the ISRO Technician-B exam.</h1>
+        <p>Practice trade questions, take timed mock tests, and track your progress.</p>
+        <div class="actions">
+          <button class="primary" onclick="showView('mock')">Start Mock Test</button>
+          <button class="secondary" onclick="showView('practice')">Practice Questions</button>
+        </div>
+      </div>
+      <div class="rocket">🚀</div>
+    </div>
+
+    <div class="cards">
+      <div class="stat"><b id="bestScore">0%</b><span>Best score</span></div>
+      <div class="stat"><b id="testsTaken">0</b><span>Tests taken</span></div>
+      <div class="stat"><b id="answeredCount">0</b><span>Questions answered</span></div>
+      <div class="stat"><b id="bookmarkedCount">0</b><span>Bookmarks</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Exam pattern</h2>
+      <div class="pattern">
+        <div><b>80</b><span>MCQs</span></div>
+        <div><b>90 min</b><span>Duration</span></div>
+        <div><b>+1</b><span>Correct</span></div>
+        <div><b>−0.33</b><span>Wrong</span></div>
+      </div>
+      <p class="note">The exact pattern can vary by ISRO recruitment notification. Always verify the notification for the post and centre you apply to.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Topics</h2>
+      <div id="topicCards" class="topic-grid"></div>
+    </div>
+  </section>
+
+  <section id="practice" class="view">
+    <div class="section-head">
+      <div><h2>Practice Questions</h2><p>Filter questions by Fitter topic.</p></div>
+      <select id="practiceTopic"></select>
+    </div>
+    <div id="practiceBox"></div>
+  </section>
+
+  <section id="mock" class="view">
+    <div class="section-head">
+      <div><h2>Mock Test</h2><p>20-question practice mock. The app can be expanded to 80 questions.</p></div>
+      <button class="secondary" onclick="startMock()">Restart</button>
+    </div>
+    <div id="mockBox"></div>
+  </section>
+
+  <section id="results" class="view">
+    <div id="resultsBox"></div>
+  </section>
+
+  <section id="syllabus" class="view">
+    <div class="section-head"><div><h2>Study Topics</h2><p>Core areas commonly covered in ITI Fitter curriculum-based preparation.</p></div></div>
+    <div id="syllabusBox" class="syllabus-grid"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button onclick="showView('home')">🏠<span>Home</span></button>
+  <button onclick="showView('practice')">📝<span>Practice</span></button>
+  <button onclick="showView('mock')">⏱️<span>Mock</span></button>
+  <button onclick="showView('syllabus')">📚<span>Syllabus</span></button>
+</nav>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
